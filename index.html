@@ -1,11 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17040c">
+  <title>Happy 27th Anniversary — Mummy &amp; Papaji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello Dosto</h1>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+  <canvas id="effectsCanvas" aria-hidden="true"></canvas>
+
+  <audio id="anniversaryMusic" loop preload="none">
+    <source src="music/jab-koi-baat.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-control" id="musicControl" type="button" aria-label="Mute music">♫ <span>Music</span></button>
+
+  <main>
+    <section class="opening" id="opening">
+      <div class="opening-stars"></div>
+      <p class="eyebrow reveal-word">For two hearts that became one</p>
+      <h1 class="opening-title" id="openingTitle">A Special Surprise is Waiting...</h1>
+      <button class="gift-button" id="giftButton" type="button" aria-label="Open anniversary surprise">
+        <span class="gift-glow"></span>
+        <span class="gift">
+          <span class="gift-lid"><i></i><i></i></span>
+          <span class="gift-box"><i></i><i></i></span>
+          <span class="gift-bow left"></span>
+          <span class="gift-bow right"></span>
+          <span class="gift-knot"></span>
+        </span>
+        <span class="gift-caption">Tap to open</span>
+      </button>
+    </section>
+
+    <section class="celebration" id="celebration">
+      <div class="celebration-orb"></div>
+      <div class="heart-burst" id="heartBurst" aria-hidden="true"></div>
+      <p class="anniversary-kicker">A beautiful journey of 27 years</p>
+      <h2>Happy 27th<br><span>Wedding Anniversary</span></h2>
+      <p class="parents-name">Dear Mummy &amp; Papaji <b>♥</b></p>
+      <div class="scroll-cue"><span></span>Scroll through our memories</div>
+    </section>
+
+    <section class="love-letter section" id="loveLetter">
+      <div class="section-heading">
+        <p>From the heart</p>
+        <h2>A Letter for You</h2>
+      </div>
+      <article class="letter-card">
+        <div class="letter-seal">27</div>
+        <p class="letter-content" id="letterContent"></p>
+      </article>
+    </section>
+
+    <section class="gallery-section section" id="memories">
+      <div class="section-heading">
+        <p>A lifetime of moments</p>
+        <h2>Our Beautiful Memories</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="timeline-section section" id="timeline">
+      <div class="section-heading">
+        <p>Our story</p>
+        <h2>The Journey Together</h2>
+      </div>
+      <div class="timeline">
+        <article><span>01</span><div><small>Wedding Day</small><h3>The Promise</h3><p>Two hearts chose to walk through life as one.</p></div></article>
+        <article><span>02</span><div><small>Beautiful Memories</small><h3>The Moments</h3><p>Every smile became a cherished memory.</p></div></article>
+        <article><span>03</span><div><small>Family</small><h3>The Blessing</h3><p>Your love grew into a beautiful family.</p></div></article>
+        <article><span>04</span><div><small>Today</small><h3>27 Years</h3><p>Still holding hands, still inspiring hearts.</p></div></article>
+        <article><span>∞</span><div><small>Forever Together</small><h3>The Future</h3><p>A love that will keep shining for ever.</p></div></article>
+      </div>
+    </section>
+
+    <section class="counter-section section" id="counter">
+      <div class="section-heading">
+        <p>Every moment matters</p>
+        <h2>27 Years of Togetherness</h2>
+      </div>
+      <div class="counters">
+        <article><strong data-target="27">0</strong><span>Years</span></article>
+        <article><strong data-target="324">0</strong><span>Months</span></article>
+        <article><strong data-target="9855" data-suffix="+">0</strong><span>Days Together</span></article>
+      </div>
+    </section>
+
+    <section class="blessings-section section" id="blessings">
+      <div class="section-heading">
+        <p>Pick a blessing</p>
+        <h2>The Tree of Wishes</h2>
+      </div>
+      <div class="blessing-wrap">
+        <div class="blessing-message" id="blessingMessage">Stay Blessed</div>
+        <div class="tree" aria-label="Blessings tree">
+          <div class="tree-crown"></div>
+          <div class="tree-trunk"></div>
+          <button class="leaf" style="--x:-98px;--y:-165px" data-message="Stay Blessed" type="button">♥</button>
+          <button class="leaf" style="--x:86px;--y:-155px" data-message="Stay Happy" type="button">♥</button>
+          <button class="leaf" style="--x:-50px;--y:-105px" data-message="Forever Together" type="button">♥</button>
+          <button class="leaf" style="--x:118px;--y:-82px" data-message="Love Forever" type="button">♥</button>
+          <button class="leaf" style="--x:-125px;--y:-42px" data-message="Best Parents" type="button">♥</button>
+          <button class="leaf" style="--x:35px;--y:-45px" data-message="Thank You" type="button">♥</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="surprise-section section">
+      <p>There is one more little surprise...</p>
+      <button class="surprise-button" id="surpriseButton" type="button">Click for Another Surprise <span>✨</span></button>
+    </section>
+
+    <section class="final-section" id="final">
+      <div class="final-glow"></div>
+      <p class="final-line">No matter how old we grow...</p>
+      <h2>You will always be<br>our first home.</h2>
+      <p class="final-anniversary">Happy 27th Wedding Anniversary.<br><b>We Love You Forever ❤️</b></p>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button id="lightboxClose" type="button" aria-label="Close photo">×</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Previous photo">‹</button>
+    <img id="lightboxImage" src="" alt="Family memory">
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
